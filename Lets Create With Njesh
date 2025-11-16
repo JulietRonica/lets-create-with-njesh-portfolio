@@ -1,0 +1,82 @@
+--- FOOTER (Extended Styles) --- */
+
+footer {
+    display: flex; /* Use flexbox for layout */
+    justify-content: space-around; /* Distribute items evenly */
+    align-items: center;
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    padding: 20px 5%;
+}
+
+.social-links a {
+    color: var(--light-color);
+    text-decoration: none;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--secondary-color); /* Highlight color on hover */
+}
+
+/* Ensure contact-info and social-links are formatted correctly on smaller screens */
+@media (max-width: 768px) {
+    footer {
+        flex-direction: column; /* Stack items vertically */
+        text-align: center;
+    }
+    .contact-info, .social-links {
+        margin: 10px 0;
+    }
+    .social-links a {
+        margin: 0 10px;
+    }
+}
+HTML
+
+    <footer>
+        <p>&copy; 2025 Let's Create With Njesh. All rights reserved.</p>
+        <div class="contact-info">
+            <p>Email: letscreatewithnjesh@gmail.com</p>
+            <p>Call/WhatsApp: 0716 885 442</p>
+        </div>
+        <div class="social-links">
+            <a href="https://www.facebook.com/Juliet.Njeri.Ndungu" target="_blank" aria-label="Visit our Facebook Page">
+                 **Facebook**
+            </a>
+            </div>
+    </footer>
+ileTypeExample FilesLocation in FolderHTML Filesindex.html, projects.html, contact.html, etc.Root of the project folderCSS Filestyle.cssRoot of the project folderJS Filescript.jsRoot of the project folderIm
+ageslogo.png, project1-thumb.jpgCreate a subfolder called images
+avaScript
+
+// Wait for the entire page content to load before running the script
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Get all the filter buttons and the project grid
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+
+    // 2. Add a click event listener to each button
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove 'active' class from all buttons and add it to the clicked one
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+
+            // Get the data-filter value (e.g., 'logo', 'print', 'all')
+            const filterValue = this.getAttribute('data-filter');
+
+            // 3. Loop through all project items and show/hide them
+            projectItems.forEach(item => {
+                if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                    // Show item if filter is 'all' OR the item has the class matching the filter
+                    item.style.display = 'block';
+                } else {
+                    // Hide item otherwise
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+});
